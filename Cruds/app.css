@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #009688, #26c6da);
+    min-height: 100vh;
+    color: #f5f5f5;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border: 3px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    animation: rotate 25s linear infinite;
+}
+
+body::before {
+    width: 400px;
+    height: 400px;
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+    width: 600px;
+    height: 600px;
+    bottom: -200px;
+    right: -150px;
+    animation-duration: 35s;
+}
+
+.circle {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border: 3px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    top: 50%;
+    left: 5%;
+    transform: translate(-50%, -50%);
+    animation: rotate 20s linear infinite reverse;
+    z-index: 0;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.crud {
+    width: 80%;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.head {
+    display: flex;
+    width: 80%;
+    height: 70px;
+    justify-content: center;
+    flex-direction: column;
+    margin-left: 10%;
+    margin-top: 10px;
+    border-radius: 20px;
+    align-items: center;
+    background: linear-gradient(135deg, #00796b, #004d40);
+    color: #fff;
+}
+
+.main_price {
+    display: flex;
+    align-items: center;
+    width: 90%;
+    gap: 10px;
+}
+
+.inputs {
+    margin-top: 10px;
+    display: flex;
+    flex-flow: column wrap;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    align-items: center;
+    border-radius: 20px;
+    height: auto;
+    padding: 10px 0px;
+}
+
+input {
+    background-color: #2c3e50;
+    width: 90%;
+    height: 50px;
+    border: none;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+    color: #ecf0f1;
+    transition: 0.3s ease;
+}
+
+input::placeholder {
+    color: #bdc3c7;
+}
+
+button {
+    width: 50%;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    height: 30px;
+    background: linear-gradient(135deg, #00e676, #00c853);
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover,
+input:hover {
+    transform: scale(1.04, 1.04);
+    letter-spacing: 1.5px;
+}
+
+#total {
+    background-color: rgb(239, 17, 17);
+    height: 40px;
+    width: 50px;
+    margin-top: 10px;
+    padding: 5px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+#total::before {
+    content: 'Total: ';
+}
+
+.outputs {
+    width: 100%;
+}
+
+.outputs input {
+    width: 100%;
+}
+
+.search_area {
+    display: flex;
+    flex-flow: column wrap;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.btn_search {
+    display: flex;
+    width: 100%;
+    gap: 20px;
+}
+
+table {
+    margin-top: 10px;
+    width: 100%;
+    text-align: center;
+    border-collapse: collapse;
+}
+
+table button {
+    width: auto;
+    padding: 5px;
+}
+
+table th {
+    text-transform: uppercase;
+    background-color: #009688;
+}
+
+td,
+th {
+    padding: 3px;
+}
+
+.first {
+    border-radius: 8px 0px 0px 8px;
+}
+
+.last {
+    border-radius: 0px 8px 8px 0px;
+
+}
+
+#btn_clear_all {
+    width: 100%;
+}

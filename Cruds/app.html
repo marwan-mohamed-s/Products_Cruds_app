@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cruds</title>
+    <link rel="stylesheet" href="./app.css">
+</head>
+
+<body>
+
+    <div class="crud">
+        <div class="head">
+            <h2>Cruds</h2>
+            <p>Products Managment System</p>
+        </div>
+
+        <div class="inputs">
+            <input type="text" class="title" placeholder="title" id="title">
+            <div class="main_price">
+                <input onkeyup="Get_Total()" type="number" class="price" id="price" placeholder="price">
+                <input onkeyup="Get_Total()" type="number" class="ads" id="ads" placeholder="ads">
+                <input onkeyup="Get_Total()" type="number" class="taxes" id="taxes" placeholder="taxes">
+                <input onkeyup="Get_Total()" type="number" class="discount" id="discount" placeholder="discount">
+                <small id="total"></small>
+            </div>
+            <input type="number" class="count" placeholder="count limit (200 item)" id="count">
+            <input type="text" class="category" placeholder="category" id="category">
+            <button id="create">create</button>
+
+        </div>
+        <div id="clear_all">
+            <button id="btn_clear_all" onclick="delete_all()">Clear all</button>
+        </div>
+        <div class="outputs">
+            <div class="search_area">
+                <input type="text" onkeyup="search_data(value)" placeholder="search By Category" id="search">
+                <div class="btn_search">
+                    <button onclick="get_search_mood(this.id)" id="category">search by category</button>
+                    <button onclick="get_search_mood(this.id)" id="title">search by title</button>
+                </div>
+            </div>
+
+            <table>
+                <tr>
+                    <th class="first">id</th>
+                    <th>title</th>
+                    <th>category</th>
+                    <th>price</th>
+                    <th>ads</th>
+                    <th>discount</th>
+                    <th>taxes</th>
+                    <th>total</th>
+                    <th>update</th>
+                    <th class="last">delete</th>
+                </tr>
+                <tbody id="tbody">
+
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+    <div class="circle"></div>
+    <script src="./app.js"></script>
+</body>
+
+</html>
